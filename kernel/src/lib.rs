@@ -27,6 +27,11 @@ pub mod mm;
 mod net_harness;
 pub mod shmem;
 
+#[cfg(feature = "store0_pci_probe_v0_dev")]
+mod store0_pci_decode;
+#[cfg(feature = "store0_pci_probe_v0_dev")]
+pub mod store0_pci_probe;
+
 pub mod cap {
     pub use kernel_api::cap::*;
 }

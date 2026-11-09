@@ -12,3 +12,6 @@ bench = false
 [dependencies]
 kernel = { path = "../kernel" }
 uefi = { version = "0.27", default-features = false }
+
+[features]
+store0_pci_probe_v0_dev = ["kernel/store0_pci_probe_v0_dev"]

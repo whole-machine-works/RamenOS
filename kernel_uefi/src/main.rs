@@ -31,10 +31,17 @@ mod hil_build_provenance;
 mod iommu_probe;
 #[cfg(not(test))]
 mod nvme_boot_probe;
+#[cfg(all(target_arch = "x86_64", feature = "store0_pci_probe_v0_dev"))]
+mod store0_pci_probe;
 
 #[cfg(not(test))]
 #[entry]
 fn efi_main(_image: Handle, st: SystemTable<Boot>) -> Status {
+    #[cfg(all(target_arch = "x86_64", feature = "store0_pci_probe_v0_dev"))]
+    if let Some(status) = store0_pci_probe::requested(&st) {
+        return status;
+    }
+
     if let Some(init) = load_init_image(&st) {
         kernel::boot::set_init_image(init);
     }
