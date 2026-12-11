@@ -1,6 +1,6 @@
 # Current Status
 
-**Last Updated:** 2026-11-06
+**Last Updated:** 2026-11-08
 **Status:** Active and authoritative for landed state
 **Current Slice:** RUN0 target runtime preparation after merged UI1.1d host process delivery
 **Physical Lane:** S12.4 HIL appliance observation/actuation awaits setup
@@ -15,6 +15,13 @@ and [Changelog](CHANGELOG.md), outside routine agent intake.
 
 ## Execution state
 
+The [UI2 placement prerequisite](docs/plans/desktop-compositor-core-ui2-2026-11-08.md)
+is implemented as a dependency-free, allocation-free `no_std` core used by all
+three existing host compositor paths. PR80 at `b97f096` passed all nine hosted
+checks and independent source/evidence review, including all 57 canonical and
+eight preservation stages. Separate A3 approval and merge remain outstanding. Target framebuffer authority, scanout and target service joins
+remain unimplemented.
+
 The default-off UI1.1c host task reads an approved artifact, processes logical
 keyboard input, edits bounded text, renders offscreen frames, saves through typed
 Store authority and reconciles original outcomes through joined-owner reopen.
@@ -22,6 +29,91 @@ Its eighteen original assertions and complete 93-scenario recording checks passe
 on macOS/Linux. That landed result is a trusted in-process host consumer. Models
 are unnecessary for the task. Target execution and target persistence remain
 unfinished.
+
+The retained hosted capacity failure is localized to history Save47, but its
+cause remains unknown. [Failure-only timeout diagnostics](docs/plans/native-task-until-diagnostics-2026-11-07.md)
+now retain the same-iteration observation and genuine Store state without
+changing the1500ms deadline or original panic. Source review and Darwin failure
+controls pass. PR75 subsequently passed all nine hosted checks at `f5b62a3`
+in [run 42366488017](https://github.com/whole-machine-works/RamenOS/actions/runs/42366488017).
+That result preserves the failure and does not explain its cause; the changed
+I1 candidate requires its own qualification.
+
+The recovery comparison has a default-off host adapter behind
+`recovery_decision_v0_dev`. It checks a pinned module and ABI, starts a fresh
+bounded Wasmtime instance for each observation, and checks the result against
+Rust's receipt and epoch rules. The actual Newcomputer candidate passed a
+development smoke run. The independently reviewed registration now releases
+the fixed technical replay. All 627 ordered cases matched on Darwin arm64,
+including the return value and all 16 observed bytes, using the exact compiled
+test executable and a fresh bounded instance per case. Independent review
+accepted this recorded correspondence result. The
+[technical result](docs/plans/recovery-q1-technical-result-2026-11-06.md) binds
+the source, executable, registration and raw evidence. Full fault/owner
+qualification, Linux reproduction, measured update/rollback benefit, live
+integration and activation remain pending.
+
+The separate T1 runtime preparation adds six frozen malformed ABI tuples,
+actual return/trap and full-page memory capture, plus a fresh canonical call
+after each fault. Preparation passed ten Python and four Rust synthetic controls
+after independent source review. The release adds an exact-manifest identity
+control in each bridge. The native Foundry gate preserves its previous
+fifteen recovery controls and selects all T1 controls; its three native
+integration tests and all four gate assertions pass. The actual candidate run
+requires exact manifest, final source/executable and execution-plan acceptance
+before explicit selection. The release controls bind the new manifest bytes. The
+[preparation record](docs/plans/recovery-q1-runtime-preparation-2026-11-06.md)
+keeps technical and live receiving acceptance separate. The later
+[accepted T1 run](docs/plans/recovery-q1-abi-result-2026-11-07.md) records all
+six malformed calls returning `1` without traps or memory changes, followed
+by six fresh exact successes on Darwin arm64. Independent review checked all
+24 memory pages, actual processes and unchanged execution identities. At that
+stage, T2 and independent Linux reproduction remained open.
+
+The [accepted T2 Linux result](docs/plans/recovery-q1-t2-result-2026-11-07.md)
+now records 32 fault recipes and 107 phases: 21 actual admission rejections,
+11 fault observations and public errors, and 32 separate fresh canonical raw
+successes and `Committed` decisions. Independent review checked all 86 complete
+memory pages and exact projection/error payloads; all 12,584 sealed files and
+owned process cleanup match. Ordinary CI preserves its 20 recovery controls and
+adds 24 substantive T2 controls. At first acceptance, earlier-case Linux
+confirmation and independent compiler-build review remained separate. The
+[later Linux technical closeout](docs/plans/recovery-linux-technical-closeout-2026-11-07.md)
+now accepts the independent original build, fresh Linux 627-row/T1 runs and a
+distinct non-author T2 reproduction. This completes only the named technical Q1
+prerequisites. I1, every remaining live owner obligation, update/rollback benefit,
+full Q1/all-18 receiving acceptance and activation remain open.
+
+The [C2 build/correspondence packet](docs/plans/recovery-c2-correspondence-2026-11-08.md)
+records a separate identical-byte rebuild and one matching run of all 627 R0 raw
+cases, thirteen public-API observations and thirteen fresh followups. Independent
+actual-result review accepts this finite technical scope. The harness integration
+is a separate hosted check. The ordinary Store preparation path admits C1.
+
+The [first recovery shadow consumer](docs/plans/recovery-i1-first-shadow-2026-11-08.md)
+has default-off Store and process integration. Development tests exercise genuine
+Store Pending-to-terminal recovery and process lost-reply terminal recovery with
+an actual Committed C1 comparison, retained receipt and fresh Save. Rust retains
+all effects. PR79 at `538a39c` passed all nine hosted checks and independent
+source/evidence review, including the separate Linux supplement, 57 canonical
+and eight preservation stages. A3 approval and merge remain outstanding. Process
+Pending, remaining live faults, update/rollback and all-18 acceptance are separate.
+
+The [next recovery owner/fault controls](docs/plans/recovery-i1-owner-faults-2026-11-08.md)
+are implemented behind a separate assertion feature. Six real Store cases and
+two Linux child-death paths have focused development evidence, including fresh
+Saves and selected-byte checks after reopen. Exact successor hosted qualification
+and independent execution review remain pending. PR81's first hosted run passed
+all canonical stages but failed the new watchdog case's subsequent fresh Save
+with `Unknown`; its cause remains unresolved. The diagnostic successor preserves
+that failure and the assertion. No full I1 or activation follows.
+
+The [independent update and rollback packet](docs/plans/recovery-shadow-update-2026-11-08.md)
+has focused Linux evidence from the real editor and Store. Three genuine
+recoveries used C1, C2 and restored C1 in sequence, with the original pins held
+through each in-flight selection change. A fresh Save succeeded with the same
+running editor. The new development path is opt-in. The hosted supplement,
+complete live-owner acceptance, practical benefit and activation remain separate.
 
 The default-off Linux process implementation merged through
 [PR52](https://github.com/whole-machine-works/RamenOS/pull/52) on November 5 as
