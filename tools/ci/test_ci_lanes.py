@@ -592,7 +592,7 @@ class FiveLaneTests(unittest.TestCase):
         body = workflow_jobs()["agent-task"]
         self.assertIn("needs: changes", body)
         self.assertIn("if: needs.changes.outputs.os_code == 'true'", body)
-        self.assertIn("runs-on: ubuntu-latest", body)
+        self.assertIn("runs-on: ubuntu-24.04", body)
         self.assertEqual(body.count("uses: actions/checkout@v4"), 1)
         self.assertEqual(body.count("run: python3 tools/ci/ci_lanes.py lane agent"), 1)
         for setting in ('RAMEN_CI_STRICT: "1"', 'RUST_TEST_THREADS: "1"', 'LINT_ALLOW_WARNINGS: "0"', 'SKIP_E2E_ASSERTIONS: "1"', 'RAMEN_FOUNDRY_BUILD_CACHE: "1"'):
