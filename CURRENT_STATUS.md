@@ -15,6 +15,15 @@ and [Changelog](CHANGELOG.md), outside routine agent intake.
 
 ## Execution state
 
+The [STORE0 Linux/QEMU Oracle](docs/plans/store0-linux-flush-oracle-v0.md)
+recorded a device write and FLUSH, clean guest shutdown and a read-only reopen
+of the same retained image in a fresh guest. The second boot read the expected
+bytes and the image remained unchanged across reopen. A separate
+[modern PCI Oracle](docs/plans/store0-modern-pci-init-v0.md) now joins the
+device's actual config bytes, BAR spans and split-queue setup to a read on that
+queue. Use it to define the native PCI decoder and exclusive device owner.
+Native I/O and Store persistence remain separate.
+
 The [UI2 placement prerequisite](docs/plans/desktop-compositor-core-ui2-2026-11-08.md)
 is implemented as a dependency-free, allocation-free `no_std` core used by all
 three existing host compositor paths. PR80 at `b97f096` passed all nine hosted

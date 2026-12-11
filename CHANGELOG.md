@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026-11-08 — modern PCI configuration and queue observation
+
+- Capture the actual virtio-blk PCI configuration and operative split queue in a
+  read-only Linux guest. Verify all 256 guest config bytes against device
+  callbacks and join the queue to the marked read and unchanged image.
+- Add focused host and Linux guest-helper controls to the existing quality lane.
+  Keep the original write and reopen profile and native device gates separate.
+
+## 2026-11-08 — Linux virtio block flush and reopen Oracle
+
+- Add a pinned, instrumented QEMU Oracle for one private scratch image. Verify
+  the actual write, typed FLUSH and used-ring publication before a distinct
+  read-only boot reads the retained bytes. Keep failed captures and owner
+  receipts for both successful boots.
+- Run focused owner and receiver checks in the existing quality tooling stage.
+  Keep the native block provider and Store persistence as separate gates.
+
 ## 2026-11-08 — Same-call hosted qualification and first attempt
 
 - Record independently accepted [run 42507270423](https://github.com/whole-machine-works/RamenOS/actions/runs/42507270423)
