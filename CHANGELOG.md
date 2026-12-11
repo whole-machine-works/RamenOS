@@ -17,6 +17,127 @@
 - Run focused owner and receiver checks in the existing quality tooling stage.
   Keep the native block provider and Store persistence as separate gates.
 
+## 2026-11-08 — Same-call hosted qualification and first attempt
+
+- Record independently accepted [run 42507270423](https://github.com/whole-machine-works/RamenOS/actions/runs/42507270423)
+  at `32a23d`: all nine checks passed. Retain the incomplete first live attempt,
+  which admitted no guest-memory reads and reaped both children.
+- Independently review and locally fix the executable identity mismatch and
+  premature cleanup timeout at `57dc43b` and `3d30be4`; all 280 integrated call
+  tests pass. Those fixes require successor qualification.
+- Retain the measured metadata and conditional copy-cost analysis. A fixed
+  development profile versus redesign within the original logical copy cap
+  remains undecided; no cap change or retry follows. PR78 remains draft.
+  [Source and execution record](docs/plans/run0-same-call-source-2026-11-08.md).
+
+## 2026-11-07 — PR76 complete hosted qualification
+
+- Record independently accepted [run 42372873439](https://github.com/whole-machine-works/RamenOS/actions/runs/42372873439),
+  attempt 1, at `dbbb8e0b3ebe9df58d80ce539b1af96cefe844fe`: all nine checks and
+  the complete canonical, preservation and runtime inventories passed.
+- Preserve both earlier failed runs and all sixteen prior ZIPs with unknown
+  causes. The successful agent lane skipped failure-only journal/event queries;
+  no live failure-query or repaired-cause claim follows.
+- Close the CI preparation blocker while retaining source-fixture scope and
+  pending same-VM capture and live I1. Boot preparation keeps its existing
+  priority; the owner's recovery-benefit criterion choice remains open for
+  further live I1, update and performance experiments. PR76 remains
+  open and ready for separate review, not merged; main remains `2688f245`.
+  This prose successor records tested code rather than a new code execution.
+  [Qualification record](docs/plans/editor-runner-storage-2026-11-07.md).
+
+## 2026-11-07 — Editor runner capacity and IO observations
+
+- Retain the separate agent-backend Docker-create timeout and add bounded
+  CI-only resource/daemon/event observations. Preserve required success,
+  the original budget, fresh isolation and reconciliation behavior.
+- Retain and audit the failed complete run: all57 new trace controls and eight
+  preservation stages passed; editor runtime failed during frame recording.
+- Prepare unused SDK space only on disposable hosted Linux editor runners and
+  report actual disk/inode observations. Preserve all compiler caches, test
+  outputs, checks, assertion deadlines and full recording evidence.
+- Add failure-only frame IO observations and extend the existing genuine
+  partial-write control; preserve sticky reservations and fresh-capture checks.
+  [Qualification record](docs/plans/editor-runner-storage-2026-11-07.md).
+
+## 2026-11-07 — Same-call capture source primitives
+
+- Add reviewed parent deadlines/cleanup and retained read/accounting primitives;
+  preserve clock, interruption, partial failure and exact copy evidence.
+- Pass57 new host integration controls and add three tooling-gate commands while
+  preserving every existing command. Actual same-VM C1/C2 remains unqualified.
+- Reuse PR75's exact reviewed original-task timeout diagnostics and metadata
+  registrations on byte-identical predecessors for final integration evidence;
+  preserve the unresolved failure, deadlines and cases. See the
+  [shared-primitives record](docs/plans/run0-call-map-shared-primitives-2026-11-07.md).
+
+## 2026-11-07 — actual RUN0 stopped-entry inspection
+
+- Accept one owned stopped-entry inspection after independent host and unchanged
+  retained-runtime decoder replay: 28 physical reads, 26,752 returned bytes,
+  three distinct table frames, eight selected objects and matching rereads.
+- Retain all 129 paired operations, twelve EOFs, four actual zero-exit waits and
+  unchanged source/input closure. No forced action was needed. Full capture and
+  same-call C1/C2 remain open; advance a fresh versioned parent capture. See the
+  [result record](docs/plans/run0-c0-result-2026-11-07.md).
+
+## 2026-11-07 — owned C0 collector source qualification
+
+- Join immutable prepared inputs, current/after issuers, one physical-read
+  accounting envelope and actual owned cleanup without changing the reader,
+  acquisition schedule, walker or decoder.
+- Pass independent source review, all 360 sealed Linux trace controls and three
+  historical reset replays. Add four gate commands while preserving all earlier
+  checks. Actual C0 remains pending the exact reviewed live execution and
+  independent retained replay. See the
+  [collector record](docs/plans/run0-c0-owned-collector-2026-11-07.md).
+
+## 2026-11-07 — C0 host-observation receiving preparation
+
+- Reuse the owned observation body through a closed C0 port and typed wire
+  receipts, preserving the reset wrapper, 14-read/104-byte reader, one lease,
+  actual helper lifecycle and shared budget.
+- Pass 25 new controls, all 296 Linux trace controls and three historical reset
+  replays. Real collector/issuer, accounting/send and retained-runtime source
+  joins remain pending. See the
+  [adapter record](docs/plans/run0-c0-host-observation-2026-11-07.md).
+
+## 2026-11-06 — typed C0 RAM-acquisition preparation
+
+- Add the bounded suspended paging/object driver, frozen rereads and one-use
+  request/receipt lifecycle, with eighteen new controls and independent replay.
+- Preserve the existing decoder and paging semantics. Production issuers,
+  shared-wire/accounting and owned runtime joins remain pending; no live RAM or
+  complete C0 is claimed. See the
+  [driver record](docs/plans/run0-c0-acquisition-driver-2026-11-06.md).
+
+## 2026-11-06 — checked C0 entry-stop preparation
+
+- Add the pure prior-entry token and bounded breakpoint/continue/stop/ACK prefix,
+  with separate fresh debug-status confirmation and exact receive event ordering.
+- Join exact-profile RTC policy through host and C0 replay. All 253 Linux trace
+  controls and three historical reset replays pass; the complete tooling gate passes.
+- Accept the exact-profile source persistence condition. Current owned-launch,
+  stopped-state/witness/RAM acquisition and complete C0 remain pending. See the
+  [prefix](docs/plans/run0-c0-entry-prefix-2026-11-06.md) and
+  [source decision](docs/plans/run0-c0-source-persistence-2026-11-06.md).
+
+## 2026-11-06 — SATA/VAPIC-disabled RUN0 prerequisites
+
+- Add a third exact profile with `sata=off` and `apic.vapic=off`, preserving the
+  two older profiles. Enforce full argv identity and exclusion of both removed
+  devices in prior CAP1 and current C0 memory views; 217 Linux trace controls pass.
+- Independently qualify one DEBUG diagnostic, one CAP1 reset and one separate
+  host reset witness across 8/85/42 retained files. Reproduce the assembled prior
+  admission and pure C0 input joins; retain the original 14-read/104-byte host
+  budget, actual waits and complete EOFs. The
+  [result record](docs/plans/run0-vapic-off-requalification-2026-11-06.md)
+  pins source, plans, artifacts and reviews.
+- Keep exact-profile RTC policy, asynchronous entry-stop control, a fresh
+  same-stop witness and ordinary-RAM persistence source closure as C0
+  prerequisites. No live C0, global work quiescence or guest-access claim is added;
+  earlier failures remain unexplained.
+
 ## 2026-11-08 — Independent recovery update and rollback
 
 - Add opt-in selection of the two exact recovery modules from private files.

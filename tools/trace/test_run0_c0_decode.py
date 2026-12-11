@@ -12,6 +12,7 @@ import unittest
 from unittest.mock import patch
 import zlib
 
+import boot_profile_capture as capture
 from test_boot_profile_inputs import pe_fixture, put
 
 try:
@@ -228,8 +229,8 @@ def synthetic_c0_hmp(values):
     return "\r\n".join(lines)+"\r\n"
 
 
-def full_fixture(folder):
-    import boot_profile_capture as capture
+def full_fixture(folder, invocation_profile=capture.INVOCATION_PROFILE, *, current_layouts=None,
+                 qmp_events=None):
     import boot_profile_inputs as entry
     import run0_host_cpu_witness as witness
     import run0_rsp_capability as cap
@@ -242,13 +243,14 @@ def full_fixture(folder):
                                              else b"synthetic input "+name.encode())
         inputs[name] = blob(blobs, "7z.so" if name == "seven_zip_module" else name, data)
     profile = {"schema_version": 1, "kind": "boot_profile_probe_inputs_v0",
-        "invocation_profile": capture.INVOCATION_PROFILE, "source_commit": "1"*40,
+        "invocation_profile": invocation_profile, "source_commit": "1"*40,
         "assembled_patch_sha256": hashlib.sha256(b"").hexdigest(), "diagnostic_image_name": "fixture.efi",
         "inputs": inputs, "provenance": {name: blob(blobs, "provenance/"+name, b"synthetic "+name.encode())
                                        for name in capture.PROVENANCE_KEYS}}
     remap = {}
     host, blobs, put_blob = synthetic_host_report(folder, rsp_index=rsp_index, rsp_blobs=blobs,
-                                                 profile=profile, sequence_map=remap)
+                                                 profile=profile, sequence_map=remap,
+                                                 qmp_layouts=current_layouts, qmp_events=qmp_events)
     control = json.loads(blobs[host["control_ref"]["path"]])
     replay = d.validate_c0_rsp(control, blobs)
     for row in snapshot["tables"]+snapshot["objects"]:
@@ -283,7 +285,8 @@ def full_fixture(folder):
     for name in ("expanded_cpu", "invocation"):
         artifacts[name] = put_blob("prior/"+name+".json", {"scope": "synthetic prior hint only"})
     admission_profile = {key: profile[key] for key in ("source_commit", "assembled_patch_sha256", "diagnostic_image_name")}
-    admission_profile.update(machine="pc-q35-8.2", accelerator="tcg", cpu="qemu64", vcpus=1,
+    admission_profile.update(machine=capture.admission_machine(invocation_profile),
+                             accelerator="tcg", cpu="qemu64", vcpus=1,
                              ram_bytes=512 << 20, artifacts=artifacts)
     pe = entry.parse_pe(pinned, 32)
     admission = {**entry.report("ADMIT", "prior_candidate_inputs_checked"),
@@ -297,7 +300,9 @@ def full_fixture(folder):
         "reset_register_text retained_stream_bytes schema_version started_utc status stream_errors streams_complete_to_eof "
         "transport_eof_observations").split()
     prior = dict.fromkeys(prior_keys)
+    plan = json.loads(blobs[host["plan_ref"]["path"]])
     prior.update(schema_version=1, kind="boot_profile_probe_v0", status="CANDIDATE_RETAINED",
+        argv=plan["argv"],
         profile=profile, profile_sha256=entry.profile_digest(profile), capture_complete=False,
         profile_preconditions_met=False, claims={name: False for name in entry.CLAIM_NAMES},
         candidate={key: value for key, value in admitted_candidate.items() if key not in ("prior_run_id", "diagnostic_ref")},
@@ -309,19 +314,26 @@ def full_fixture(folder):
         "probe_report_ref": put_blob("prior/report.json", prior),
         "scope": "field-by-field mapping of the actual prior probe to existing admission subset; no fresh C0 or runtime qualification",
         "whole_unmodified_diagnostic_ref": diagnostic_ref}
-    plan = json.loads(blobs[host["plan_ref"]["path"]])
     argv_ref = put_blob("c0-argv.json", plan["argv"])
     end = {"status": "PASS", "reason": "synthetic_complete", "reaped": True, "returncode": 0,
         "actions": [], "grace": "exited",
         "streams": [{"name": name, "eof": True, "error": None} for name in cap.STREAMS]}
     # CAP1 is prior-profile evidence, never a substitute for this fixture's fresh
     # raw C0 transcript and actual validated synthetic host-state record.
+    def cap_blob(name, value):
+        return put_blob("prior-cap1/" + name, value) | {"path": name}
+
     observations = cap.empty_observations()
-    observations.update({key: put_blob("prior-"+key, b"synthetic prior capability") for key in cap.OBS_REFS})
+    observations.update({key: cap_blob(key, b"synthetic prior capability") for key in cap.OBS_REFS})
+    if invocation_profile == capture.VAPIC_OFF_INVOCATION_PROFILE:
+        from test_run0_rsp_capability import LAYOUT
+        observations["layout_ref"] = cap_blob("prior-layout_ref", LAYOUT.encode())
     observations.update(realized=True, phys_bits=40, rsp_thread="01", physical_mode=1)
     capability_report = {"schema_version": 1, "kind": "run0_reset_capability_v0", "run_id": "prior-cap",
-        "profile_ref": host["profile_ref"], "observer_ref": host["observer_ref"],
-        "source_dossier_ref": host["source_ref"], "argv_ref": argv_ref, "raw_refs": [],
+        "profile_ref": cap_blob("profile.json", profile),
+        "observer_ref": cap_blob(host["observer_ref"]["path"], b"synthetic prior observer"),
+        "source_dossier_ref": cap_blob("source-dossier.json", blobs[host["source_ref"]["path"]]),
+        "argv_ref": cap_blob("argv.json", plan["argv"]), "raw_refs": [],
         "observations": observations, "operations": [], "termination": copy.deepcopy(end),
         "claims": dict(cap.FALSE_CLAIMS), "fresh_c0_verified": False}
     operations = []
@@ -333,7 +345,7 @@ def full_fixture(folder):
         operations.append(row)
     report = {"schema_version": 1, "kind": "run0_c0_inspection_subset_v0", "run_id": "witness",
         "profile_ref": host["profile_ref"], "observer_ref": host["observer_ref"],
-        "source_dossier_ref": host["source_ref"], "capability_ref": put_blob("prior-capability.json", capability_report),
+        "source_dossier_ref": host["source_ref"], "capability_ref": put_blob("prior-cap1/report.json", capability_report),
         "prior_admission_ref": put_blob("admission.json", admission),
         "profile_mapping_ref": put_blob("mapping.json", mapping), "argv_ref": argv_ref,
         "raw_refs": [control[name] for name in ("raw_qmp_in_ref", "raw_qmp_out_ref", "raw_rsp_in_ref", "raw_rsp_out_ref")]+
@@ -645,6 +657,148 @@ class DecoderControls(unittest.TestCase):
             bad = bytearray(original); put(bad, 0x608, 'H', 0xa000 | (target-0x1000))
             self.reject("DENY", "partial_relocation", d._loaded_pe,
                       bytes(bad), base, base+0x1020, headers, bytes(entry))
+
+    def test_sata_off_replay_denies_legacy_prior_probe_or_capability_argv(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report, ref, blobs, host, put = full_fixture(
+                Path(directory), capture.SATA_OFF_INVOCATION_PROFILE,
+            )
+            self.assertEqual(d.decode_c0("synthetic_fixture", ref, blobs, host)["status"], "PASS")
+            mapping = json.loads(blobs[report["profile_mapping_ref"]["path"]])
+            prior_path = mapping["probe_report_ref"]["path"]
+            prior = json.loads(blobs[prior_path])
+            prior["argv"][2] = "pc-q35-8.2,accel=tcg"
+            mapping["probe_report_ref"] = put(prior_path, prior)
+            bad = report | {"profile_mapping_ref": put("wrong-mapping.json", mapping)}
+            self.assertEqual(d.decode_c0("synthetic_fixture", put("wrong-probe.json", bad),
+                                         blobs, host)["reason"], "retained_argv")
+        with tempfile.TemporaryDirectory() as directory:
+            report, _, blobs, host, put = full_fixture(
+                Path(directory), capture.SATA_OFF_INVOCATION_PROFILE,
+            )
+            previous = json.loads(blobs[report["capability_ref"]["path"]])
+            argv = json.loads(blobs["prior-cap1/" + previous["argv_ref"]["path"]])
+            argv[2] = "pc-q35-8.2,accel=tcg"
+            previous["argv_ref"] = put("prior-cap1/argv.json", argv) | {"path": "argv.json"}
+            bad = report | {"capability_ref": put("prior-cap1/report.json", previous)}
+            self.assertEqual(d.decode_c0("synthetic_fixture", put("wrong-c0.json", bad),
+                                         blobs, host)["reason"], "retained_argv")
+
+    def test_vapic_off_replay_binds_both_prior_argv_and_layout(self):
+        for target in ("probe", "capability", "layout"):
+            with self.subTest(target=target), tempfile.TemporaryDirectory() as directory:
+                report, ref, blobs, host, put = full_fixture(
+                    Path(directory), capture.VAPIC_OFF_INVOCATION_PROFILE)
+                self.assertEqual(d.decode_c0("synthetic_fixture", ref, blobs, host)["status"], "PASS")
+                if target == "probe":
+                    mapping = json.loads(blobs[report["profile_mapping_ref"]["path"]])
+                    path = mapping["probe_report_ref"]["path"]
+                    prior = json.loads(blobs[path])
+                    prior["argv"] = prior["argv"][:3] + prior["argv"][5:]
+                    mapping["probe_report_ref"] = put(path, prior)
+                    bad = report | {"profile_mapping_ref": put("changed-mapping.json", mapping)}
+                    reason = "retained_argv"
+                else:
+                    prior = json.loads(blobs["prior-cap1/report.json"])
+                    if target == "capability":
+                        argv = json.loads(blobs["prior-cap1/" + prior["argv_ref"]["path"]])
+                        argv = argv[:3] + argv[5:]
+                        prior["argv_ref"] = put("prior-cap1/argv.json", argv) | {"path": "argv.json"}
+                        reason = "retained_argv"
+                    else:
+                        name = prior["observations"]["layout_ref"]["path"]
+                        raw = blobs["prior-cap1/" + name].replace(b"vga", b"kvmvapic")
+                        prior["observations"]["layout_ref"] = put("prior-cap1/" + name, raw) | {"path": name}
+                        reason = "vapic_off_device_visible"
+                    bad = report | {"capability_ref": put("prior-cap1/report.json", prior)}
+                result = d.decode_c0("synthetic_fixture", put("bad-successor.json", bad), blobs, host)
+                self.assertEqual((result["status"], result["reason"]), ("DENY", reason))
+
+    def test_full_profile_join_selects_the_exact_rtc_path(self):
+        from test_run0_host_cpu_witness import SharedQMPEventControls
+        events = SharedQMPEventControls
+        for invocation in (capture.INVOCATION_PROFILE, capture.SATA_OFF_INVOCATION_PROFILE,
+                           capture.VAPIC_OFF_INVOCATION_PROFILE):
+            for correct in (False, True):
+                use_one = (invocation == capture.VAPIC_OFF_INVOCATION_PROFILE) == correct
+                raw = events.RTC.replace(b"device[2]", b"device[1]") if use_one else events.RTC
+                bracket = {4: ((events.RESUME, None), (raw, None), (events.STOP, None))}
+                with self.subTest(invocation=invocation, correct=correct), tempfile.TemporaryDirectory() as tmp:
+                    if not correct:
+                        with self.assertRaisesRegex(capture.ProbeError, "shared_qmp_event_forbidden"):
+                            full_fixture(Path(tmp), invocation, qmp_events=bracket)
+                    else:
+                        _, ref, blobs, host, _ = full_fixture(Path(tmp), invocation, qmp_events=bracket)
+                        self.assertEqual(d.decode_c0("synthetic_fixture", ref, blobs, host)["status"], "PASS")
+
+    def test_vapic_off_rejects_device_in_each_current_layout(self):
+        from test_run0_rsp_capability import LAYOUT
+        for phases in ((0,), (1,), (0, 1)):
+            for device, reason in (("kvmvapic", "vapic_off_device_visible"),
+                                   ("ich9-ahci", "sata_off_ahci_visible")):
+                with self.subTest(phases=phases, device=device), tempfile.TemporaryDirectory() as directory:
+                    layouts = [LAYOUT, LAYOUT]
+                    for phase in phases:
+                        layouts[phase] = LAYOUT.replace("vga", device)
+                    report, ref, blobs, host, _ = full_fixture(
+                        Path(directory), capture.VAPIC_OFF_INVOCATION_PROFILE,
+                        current_layouts=tuple(layouts))
+                    result = d.decode_c0("synthetic_fixture", ref, blobs, host)
+                    self.assertEqual((result["status"], result["reason"]), ("DENY", reason))
+        for invocation in (capture.INVOCATION_PROFILE, capture.SATA_OFF_INVOCATION_PROFILE):
+            with self.subTest(legacy_profile=invocation), tempfile.TemporaryDirectory() as directory:
+                layout = LAYOUT.replace("vga", "kvmvapic")
+                _, ref, blobs, host, _ = full_fixture(
+                    Path(directory), invocation, current_layouts=(layout, layout))
+                self.assertEqual(d.decode_c0("synthetic_fixture", ref, blobs, host)["status"], "PASS")
+
+    def test_actual_entry_shadow_layout_replays_and_remains_byte_bound(self):
+        from test_run0_rsp_capability import ACTUAL_ENTRY_LAYOUT
+        self.assertEqual(d._layout(ACTUAL_ENTRY_LAYOUT.encode('ascii')),
+                         ((0, 0xA0000), (0x100000, 0x20000000)))
+        for changed in (False, True):
+            after = ACTUAL_ENTRY_LAYOUT.replace('vga', 'other-vga') if changed else ACTUAL_ENTRY_LAYOUT
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as directory:
+                _, ref, blobs, host, _ = full_fixture(
+                    Path(directory), capture.VAPIC_OFF_INVOCATION_PROFILE,
+                    current_layouts=(ACTUAL_ENTRY_LAYOUT, after))
+                result = d.decode_c0('synthetic_fixture', ref, blobs, host)
+                self.assertEqual(result['status'], 'INCOMPLETE' if changed else 'PASS')
+                if changed:
+                    self.assertEqual(result['reason'], 'snapshot_bracket_changed')
+
+    def test_prior_capability_namespace_has_no_current_fallback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report, ref, blobs, host, put = full_fixture(Path(directory))
+            prior = json.loads(blobs["prior-cap1/report.json"])
+            name = prior["observer_ref"]["path"]
+            prior_name = "prior-cap1/" + name
+            self.assertNotEqual(blobs[prior_name], blobs[name])
+            self.assertEqual(d.decode_c0("synthetic_fixture", ref, blobs, host)["status"], "PASS")
+
+            prior_bytes = blobs.pop(prior_name)
+            current_bytes = blobs[name]
+            # Even an exact match at the flat name must not supply prior bytes.
+            self.reject("INCOMPLETE", "blob_missing", d._capability_binding, report,
+                        d._Blobs(blobs | {name: prior_bytes}), json.loads(blobs[report["profile_ref"]["path"]]))
+            blobs[prior_name] = prior_bytes
+            self.assertEqual(blobs[name], current_bytes)
+
+            for path in ("other/report.json", "prior-cap1/nested/report.json"):
+                bad = report | {"capability_ref": put(path, prior)}
+                result = d.decode_c0("synthetic_fixture", put("bad-top.json", bad), blobs, host)
+                self.assertEqual((result["status"], result["reason"]), ("DENY", "capability_namespace"))
+            for path in ("../" + name, "prior-cap1/" + name, "subdir/" + name):
+                bad_prior = prior | {"observer_ref": prior["observer_ref"] | {"path": path}}
+                bad = report | {"capability_ref": put("prior-cap1/report.json", bad_prior)}
+                result = d.decode_c0("synthetic_fixture", put("bad-nested.json", bad), blobs, host)
+                self.assertEqual((result["status"], result["reason"]), ("DENY", "blob_ref_value"))
+            put("prior-cap1/report.json", prior)
+            for path in ("prior-cap1", "prior-cap1/current.json"):
+                current_in_prior = put(path, report)
+                result = d.decode_c0("synthetic_fixture", current_in_prior, blobs, host)
+                self.assertEqual((result["status"], result["reason"]), ("DENY", "output_namespace"))
+            self.assertEqual(d.decode_c0("synthetic_fixture", ref, blobs, host)["status"], "PASS")
 
     def test_c0d16_strict_refs_and_incomplete_claims(self):
         for raw in (b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":1e400}', b'\xff'):
