@@ -20,7 +20,7 @@ spec = importlib.util.spec_from_file_location('native_read_gate_primitives', hel
 h = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(h)
 REGISTRY = 'tools/foundry/editor_native_read_sources_v0.json'
-REGISTRY_SHA = 'a614d7d7907a5798f68d3985c31c27942d9bb04e2803cb82eaffe8eb88b43166'
+REGISTRY_SHA = "6919d13c38330eae2a0a9964b2ea2c7634889ac0675bdb014ab0baae5c303aa5"
 CONTRACT_SHA = 'b28134e814f25b1b51ee1124509e971fed38b70c6682fe6d79a8baa13512f2bd'
 CASES = (
     'native_read_positive', 'native_read_identity_denials',

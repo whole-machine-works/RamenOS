@@ -17,6 +17,116 @@
 - Run focused owner and receiver checks in the existing quality tooling stage.
   Keep the native block provider and Store persistence as separate gates.
 
+## 2026-11-08 — Independent recovery update and rollback
+
+- Add opt-in selection of the two exact recovery modules from private files.
+  Pin the selection for each eligible editor recovery lookup.
+- Exercise live update and rollback in the same Linux editor and host processes,
+  original receipt recovery and a fresh Save. Add the full suite to the required
+  Linux supplement. [Focused evidence](docs/plans/recovery-shadow-update-2026-11-08.md).
+
+## 2026-11-08 — C2 technical correspondence
+
+- Record an identical independent C2 rebuild and one raw627/typed13/fresh13
+  matching run on Darwin arm64, accepted by independent actual-result review.
+- Preserve the production adapter and all Q1/T1/T2 records; package the exact
+  module/registration/typed matrix and add synthetic CI controls.
+- Keep C1 selected and independent updates/rollback, benefit and activation open.
+  [Exact source, execution and limits](docs/plans/recovery-c2-correspondence-2026-11-08.md).
+
+## 2026-11-08 — Recovery fault failure retention
+
+- Preserve PR81's first failed watchdog/fresh-Save result and unresolved cause.
+- Add failure-only bounded call/intent, IO, operation and join diagnostics without
+  changing the original success assertion or deadlines.
+- Retain actual test binaries before execution and source snapshots after failure;
+  keep ordinary runner behavior and all checks. Successor qualification is open.
+  [Failure record](docs/plans/recovery-i1-owner-faults-2026-11-08.md).
+
+## 2026-11-08 — Recovery owner and fault assertions
+
+- Add a separately default-off, bounded real-snapshot barrier with exact owners,
+  unchanged leases, and no authority or publication bypass.
+- Cover concurrent Save progress, expiry, abort, revocation, old-epoch reopen
+  and child death around the actual Commit permit, followed by fresh Saves.
+- Keep original suites and add required unfiltered fault targets; focused checks
+  pass while exact successor hosted qualification remains pending.
+  [Scope and limits](docs/plans/recovery-i1-owner-faults-2026-11-08.md).
+
+## 2026-11-08 — Fixed compositor placement prerequisite
+
+- Extract dependency-free, allocation-free `no_std` BGRA app placement and use it
+  in the general, preview and native Save host compositors, preserving trusted
+  chrome, authority checks and publication ownership.
+- Add malformed-length/no-write and fresh-success controls, retain all existing
+  host checks, and require bare-target compilation in the existing editor gate.
+- Focused controls pass; successor CI remains pending. Target scanout and runtime
+  are separate. [Scope](docs/plans/desktop-compositor-core-ui2-2026-11-08.md).
+
+## 2026-11-08 — First default-off recovery shadow consumer
+
+- Add authenticated Store comparison and process terminal-recovery integration
+  using the exact reviewed C1 module, with Rust retaining publication authority.
+- Exercise genuine Pending/terminal, origin/replay denial, bounded record capacity,
+  lost reply and fresh Save in focused development tests; retain earlier failures.
+- Add an isolated required Linux CI supplement and additive source registries.
+  PR79 `538a39c` subsequently passed all nine checks and independent execution
+  review; separate A3 approval/merge and the broader I1 obligations remain open.
+  [Scope and evidence](docs/plans/recovery-i1-first-shadow-2026-11-08.md).
+
+## 2026-11-07 — Native task timeout evidence
+
+- Retain failure-only same-iteration editor/chrome/producer observations and
+  existing Store snapshots at the original bounded asynchronous assertion.
+- Preserve1500ms, the original panic, all eighteen cases and success-path IO;
+  isolate secondary diagnostic failures and verify fresh genuine Saves on host.
+- Retain the unknown Save47 cause. Later PR75 hosted qualification passed at
+  `f5b62a3`; see the [source and control record](docs/plans/native-task-until-diagnostics-2026-11-07.md).
+
+## 2026-11-07 — Linux technical recovery prerequisites complete
+
+- Accept non-author original compiler-build correspondence, fresh Linux 627-row
+  corpus/T1 confirmation and a distinct non-author 32-recipe T2 reproduction.
+- Preserve original artifacts, exact source/executable/engine identities, fresh
+  actual process and full source/input postchecks; no retry or row exclusion.
+- Advance I1 observation/owner contract preparation under a separate reviewed
+  workflow/source/execution plan. Full Q1/all-18 live receiving, benefit and
+  activation remain open. See the
+  [closeout record](docs/plans/recovery-linux-technical-closeout-2026-11-07.md).
+
+## 2026-11-07 — Linux recovery technical fault result
+
+- Independently accept 32 frozen T2 recipes and 107 phases: 21 actual admission
+  rejections, 11 admitted faults and 32 separate fresh canonical successes.
+- Check all 86 full memory pages, actual public errors and projections, unchanged
+  sealed source/input identities and owned cleanup. Preserve 20 recovery gate
+  controls and add 24 substantive controls without selecting the canonical run.
+- Keep earlier-case Linux confirmation, compiler-build review, I1/live owners,
+  full Q1/all-18 acceptance, measured benefit and activation separate. See the
+  [result record](docs/plans/recovery-q1-t2-result-2026-11-07.md).
+
+## 2026-11-07 — recovery ABI technical refusal result
+
+- Independently accept one exact six-case malformed-call run and six separate
+  fresh canonical successors on Darwin arm64. Faults return nonzero without
+  traps or memory changes; fresh calls return the expected output and guards.
+- Preserve complete raw pages, source/executable/manifest identities and actual
+  process evidence. Full fault/resource/owner qualification, independent Linux
+  reproduction, measured benefit and activation remain pending. See the
+  [result record](docs/plans/recovery-q1-abi-result-2026-11-07.md).
+
+## 2026-11-06 — scoped recovery correspondence result
+
+- Freeze the independently reviewed comparison registration before execution,
+  including independent update/rollback benefit and practical overhead budgets.
+- Record an independently accepted Darwin arm64 replay of all 627 frozen cases
+  through the actual Newcomputer module and bounded Wasmtime adapter. Every
+  return and all 16 observed output bytes match; no case is deduplicated.
+- Keep full fault/owner qualification, Linux reproduction, measured benefit,
+  live integration and activation open. The
+  [result record](docs/plans/recovery-q1-technical-result-2026-11-06.md) binds
+  the exact executed source and evidence.
+
 ## 2026-11-06 — RUN0 reset debugger capability
 
 - Add bounded, allowlisted RSP and an owned reset capability collector. Twenty-one

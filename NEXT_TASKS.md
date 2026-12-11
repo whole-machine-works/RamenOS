@@ -1,6 +1,6 @@
 # Next Tasks
 
-**Last Updated:** 2026-11-06
+**Last Updated:** 2026-11-08
 **Status:** Authoritative ready work and acceptance dependencies
 
 [Current Status](CURRENT_STATUS.md) records landed behavior; [Roadmap](ROADMAP.md)
@@ -43,6 +43,42 @@ and display contract/Vault preparation only where its inputs are ready. Freeze
 the missing RUN0 capture/profile handoff before dependent adapter work; missing
 physical setup does not block ready host/QEMU preparation.
 
+The parallel recovery experiment has an independently accepted 627-case
+Darwin arm64 correspondence result, recorded in the
+[technical result](docs/plans/recovery-q1-technical-result-2026-11-06.md).
+The [six-call T1 result](docs/plans/recovery-q1-abi-result-2026-11-07.md)
+is accepted on Darwin arm64, and the
+[T2 module/resource/semantic fault result](docs/plans/recovery-q1-t2-result-2026-11-07.md)
+is independently accepted on Linux: 32 recipes, 107 phases and 32 separate fresh
+canonical successes. Do not redispatch its source, fixtures or completed run.
+The [Linux technical closeout](docs/plans/recovery-linux-technical-closeout-2026-11-07.md)
+now accepts the independent original compiler build, fresh Linux corpus/T1 and
+distinct T2 reproduction. Do not redispatch those completed technical packets.
+The [first I1 Store/process consumer](docs/plans/recovery-i1-first-shadow-2026-11-08.md)
+has a reviewed reference/seam and qualified default-off integration at PR79
+`538a39c`, with all nine hosted checks and independent execution review; separate
+A3 approval/merge remain outstanding. Take the remaining live owner/fault
+families. The [next owner/fault packet](docs/plans/recovery-i1-owner-faults-2026-11-08.md)
+now implements the separate snapshot barrier, six Store controls and two actual
+child-death controls. PR81's first run failed the new watchdog case's fresh
+Save with `Unknown`; retain that unresolved failure and use the bounded diagnostic
+and pre-execution binary retention on the changed successor. Qualify that exact
+head before closing those cases; a later PASS does not establish a cause or fix.
+Process Pending needs a separate owner-preserving
+packet; the existing editor waits for its live Commit flight. Keep benefit,
+complete cost comparison, all-18 acceptance and activation separate. Preserve
+one Rust effect owner and the original operation, epoch and deadline throughout.
+The [C2 technical packet](docs/plans/recovery-c2-correspondence-2026-11-08.md)
+has an identical-byte independent rebuild and matching raw/typed correspondence
+run with independently accepted actual results. Qualify the new harness
+integration separately. The [independent update packet](docs/plans/recovery-shadow-update-2026-11-08.md)
+has focused Linux results for live C1/C2 selection and rollback. Qualify the full
+Linux supplement. For benefit measurement, register a release change with
+actual costs in the Rust comparator and include latency and peak host memory.
+The practical cost budgets are adoption criteria; exceeding them retains Rust
+and does not block correctness work or the target editing task. No activation
+or full Q1 result follows from the corpus replay alone.
+
 The strict external entry-input admission helper and its 22 synthetic controls
 are implemented and independently reviewed. Use it to validate a prepared
 profile's input identities, PE entry/relocations and retained prior diagnostic;
@@ -83,7 +119,12 @@ Linux host scope and the source-bound
 [qualification record](docs/plans/editor-process-delivery-qualification-2026-11-05.md).
 
 Keep a separate reliability packet for the retained capacity, D19 and D09
-failures, whose historical causes remain unknown. Save receipt-failure diagnostics
+failures, whose historical causes remain unknown. The
+[original-task timeout hook](docs/plans/native-task-until-diagnostics-2026-11-07.md)
+retains state at a distinct failure point. PR75's diagnostic-enabled Linux
+qualification passed at `f5b62a3`; do not redispatch that completed qualification.
+Use the hook if a fresh candidate fails; the retained Save47 cause remains unresolved. Existing
+deadlines and assertions stay fixed. Save receipt-failure diagnostics
 and D09 parent-phase timings are implemented; use them before adding another
 instrumentation layer. Joint reservation/census for both complete frame exports
 is now implemented with eight separate denial/lifecycle controls; preserve its
@@ -226,19 +267,21 @@ the target-memory handoff is resolved; no model study gates these packets.
 | RUN0.0 → RUN0 | Use the reviewed entry-input helper; supply actual profile/diagnostic provenance and complete bounded capture/profile and raw-map/retention assertions under the [entry preparation](docs/plans/run0-relocated-entry-preparation-v0.md) | Obtain actual initial table access, complete retained ranges and final firmware-exit map; prove allocation/write/read/reuse plus S8 in QEMU. Then one target application with grants, denial, failure/restart. Pure selector, entry-input admission or external memory reads do not prove guest access/runtime. |
 | IN0 | Select one input controller and obtain Reference Vault + Oracle protocol_trace, then freeze typed keyboard/failure contract | Actual device-backed keyboard reports with malformed/reset/unplug/bounded-queue/denied delivery assertions. Host injection supports consumer work but cannot qualify the driver. Physical execution waits for H0/H1. |
 | STORE0 | Use the [write and reopen Oracle](docs/plans/store0-linux-flush-oracle-v0.md) and the [modern PCI and queue Oracle](docs/plans/store0-modern-pci-init-v0.md). Freeze the checked PCI discovery interface and the exclusive BAR and DMA ownership boundary. | Implement a real single-device provider, then join the named Store consumer to a target write, FLUSH and reopen. Retain the existing embedded-vector coverage. |
-| UI2 | Freeze target compositor/display and service adapter boundaries after host contracts | Port exact required services, then join RUN0+IN0+display with unchanged human task in QEMU; join STORE0 for persistent save/reopen. Name every remaining host service. Qualified machine repeat needs H0/H1, device evidence and relevant S12/S13. |
+| UI2 | Fixed `no_std` app placement has all three host consumers and PR80 qualification; A3 approval/merge pending. Freeze framebuffer authority/lifetime and target service boundaries next | Port exact required services, then join RUN0+IN0+display with unchanged human task in QEMU; join STORE0 for persistent save/reopen. Name every remaining host service. Qualified machine repeat needs H0/H1, device evidence and relevant S12/S13. |
 | REC0 | S13 selection/publication contract and versioned failure schema | Inactive-slot publication/readback, revisioned selection and interrupted phases in host/QEMU. Physical new-slot and rollback boots remain H3. |
 | SW-A / SW-E | Remaining authority or provider-supervision controls in separate assigned files | Run named Linux/Docker gates; preserve unknown authority, failed/pending attempts, original cleanup and private bank/funded-work-order controls. Avoid repeating landed canary/accounting controls. Full A2 precedes paid model collection; no agent-study barrier on desktop work. |
 
-The first proposed component replacement is the Newcomputer decision for the
-outcome of an uncertain Save. Newcomputer's R0/L0 preparation is ready in
-[PR3](https://github.com/whole-machine-works/newcomputer/pull/3), still awaiting
-its own review and merge; no compiled candidate is qualified. Prepare the next
-language/compiler and bounded Rust adapter handoffs against the shared frozen
-contract alongside target work, after their own acceptance dependencies clear.
-The Rust parent retains every effectful handle and validates
-terminal receipts; a denied or uncertain observation must never trigger another
-Commit. RamenOS integration joins the accepted genuine P0–P3 process task.
+The first proposed component replacement is Newcomputer's decision for the
+outcome of an uncertain Save. [Newcomputer PR3](https://github.com/whole-machine-works/newcomputer/pull/3)
+records the reviewed source and cases. [Newcomputer PR4](https://github.com/whole-machine-works/newcomputer/pull/4)
+has a reproducible Wasm candidate. The opt-in host adapter admits the exact
+module, bounds its execution and checks its result with the Rust receipt codec
+and original Store epoch. Development smoke used the actual candidate. The
+test-only evaluator bridge records exact engine output, and its verifier checks
+the complete ordered case inventory. Freeze the comparison registration and
+reviewed execution identities before releasing the full R0 replay. Run that
+evaluation before shadow comparison. The Rust parent retains every effectful
+handle. RamenOS integration joins the accepted genuine P0–P3 process task.
 
 After callable-module and adapter qualification, compare on identical authorized observations in shadow
 mode, with independent review and registered benefit/overhead criteria. Activation
