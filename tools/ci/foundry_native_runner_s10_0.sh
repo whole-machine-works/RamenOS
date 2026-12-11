@@ -48,6 +48,35 @@ else
     fail "integration tests"
 fi
 
+# Exercise the default-off recovery adapter with the locked host engine.
+echo
+echo "Running bounded recovery adapter controls..."
+if python3 "$ROOT_DIR/tools/ci/selected_test_runner.py" \
+    --package native_runner --features recovery_decision_v0_dev \
+    --filter 'recovery_decision::tests::' --require-filter 'recovery_decision::tests::' \
+    --filter 'recovery_decision::q1_tests::controls::' \
+    --require-filter 'recovery_decision::q1_tests::controls::' \
+    --filter 'recovery_decision::q1_runtime_tests::controls::' \
+    --require-filter 'recovery_decision::q1_runtime_tests::controls::' \
+    --filter 'recovery_decision::q1_runtime_tests::t2::t2_static_' \
+    --require-filter 'recovery_decision::q1_runtime_tests::t2::t2_static_' \
+    --filter 'recovery_decision::q1_runtime_tests::t2::runtime_controls::' \
+    --require-filter 'recovery_decision::q1_runtime_tests::t2::runtime_controls::' \
+    --filter 'recovery_decision::q1_runtime_tests::t2::stage_controls::' \
+    --require-filter 'recovery_decision::q1_runtime_tests::t2::stage_controls::' \
+    --filter 'recovery_decision::c2_tests::c2_synthetic_' \
+    --filter 'recovery_decision::c2_tests::stage_controls::c2_synthetic_' \
+    --require-filter 'recovery_decision::c2_tests::c2_synthetic_raw_error_rows_preserve_observations_and_fresh_call' \
+    --require-filter 'recovery_decision::c2_tests::c2_synthetic_typed_pre_admission_refusals_and_fresh_success_are_actual' \
+    --require-filter 'recovery_decision::c2_tests::c2_synthetic_typed_matrix_keeps_all_fresh_ids_and_real_disagreements' \
+    --require-filter 'recovery_decision::c2_tests::stage_controls::c2_synthetic_wrong_pins_and_duplicate_ids_deny_before_output_then_fresh' \
+    --require-filter 'recovery_decision::c2_tests::stage_controls::c2_synthetic_interrupted_writer_keeps_actual_prefix_then_fresh_run_succeeds' \
+    --output "$SELECTED_RUN_ROOT/recovery"; then
+    pass "recovery adapter controls pass"
+else
+    fail "recovery adapter controls"
+fi
+
 # Summary
 echo
 echo "=== S10.0 Summary ==="
