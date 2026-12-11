@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   changes:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       os_code: ${{ steps.cls.outputs.os_code }}
     steps:
@@ -36,7 +36,7 @@ jobs:
   quality:
     needs: changes
     if: needs.changes.outputs.os_code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       RAMEN_CI_STRICT: "1"
       RUST_TEST_THREADS: "1"
@@ -75,7 +75,7 @@ jobs:
   host-docker:
     needs: changes
     if: needs.changes.outputs.os_code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       RAMEN_CI_STRICT: "1"
       RUST_TEST_THREADS: "1"
@@ -114,7 +114,7 @@ jobs:
   agent-task:
     needs: changes
     if: needs.changes.outputs.os_code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       RAMEN_CI_STRICT: "1"
       RUST_TEST_THREADS: "1"
@@ -169,7 +169,7 @@ jobs:
   qemu:
     needs: changes
     if: needs.changes.outputs.os_code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       RAMEN_CI_STRICT: "1"
       RUST_TEST_THREADS: "1"
@@ -220,7 +220,7 @@ jobs:
   editor:
     needs: changes
     if: needs.changes.outputs.os_code == 'true'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       RAMEN_CI_STRICT: "1"
       RUST_TEST_THREADS: "1"
@@ -229,6 +229,7 @@ jobs:
       LINT_ALLOW_WARNINGS: "0"
       SKIP_E2E_ASSERTIONS: "1"
       RAMEN_FOUNDRY_BUILD_CACHE: "1"
+      RAMEN_CI_CACHE_RETAIN_CURRENT: "1"
     steps:
       - uses: actions/checkout@v4
       - name: Install editor host prerequisites
@@ -323,7 +324,7 @@ jobs:
   # This stable required check rejects failed, cancelled or unexpectedly skipped
   # lanes. Only a successful docs-only classification allows five lane skips.
   foundry:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [changes, quality, host-docker, agent-task, qemu, editor]
     if: always()
     steps:
@@ -340,14 +341,14 @@ jobs:
         run: python3 tools/ci/change_policy.py foundry "$CHANGES" "$OS_CODE" "$QUALITY" "$HOST" "$AGENT" "$QEMU" "$EDITOR"
 
   org-governance:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Foundry org governance gate (G0)
         run: bash tools/ci/foundry_org_governance_g0.sh
 
   merge-gate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [changes, foundry, org-governance]
     if: always()
     steps:
