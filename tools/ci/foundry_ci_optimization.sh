@@ -5,6 +5,7 @@ cd "$(dirname "$0")/../.."
 python3 tools/ci/test_stage_timer.py
 python3 tools/ci/test_broker_gate_once.py
 python3 tools/ci/test_ci_lanes.py
+python3 -B tools/ci/test_editor_storage.py
 python3 -B tools/ci/test_agent_runner_diagnostics.py
 python3 tools/ci/test_editor_source_inventory.py
 python3 -B tools/recovery_c2/test_correspondence.py
@@ -34,6 +35,28 @@ python3 tools/trace/test_run0_rsp.py
 python3 tools/trace/test_run0_rsp_capability.py
 python3 tools/trace/test_run0_host_cpu_reader.py
 python3 tools/trace/test_run0_host_cpu_witness.py
+python3 tools/trace/test_run0_c0_paging.py
 python3 tools/trace/test_run0_c0_decode.py
+python3 tools/trace/test_run0_c0_wire.py
+python3 tools/trace/test_run0_c0_rsp.py
+python3 tools/trace/test_run0_c0_entry.py
+python3 tools/trace/test_run0_c0_entry_stop.py
+python3 tools/trace/test_run0_c0_acquire.py
+python3 tools/trace/test_run0_c0_host.py
+python3 tools/trace/test_run0_c0_budget.py
+python3 tools/trace/test_run0_c0_wire_owned.py
+python3 tools/trace/test_run0_c0_capture.py
+python3 tools/trace/test_run0_c0_runtime.py
+python3 -B tools/trace/test_run0_call_owner.py
+python3 -B tools/trace/test_run0_call_budget.py
+python3 -B tools/trace/test_run0_call_read.py
+python3 -B tools/trace/test_run0_call_decode.py
+python3 -B tools/trace/test_run0_call_host.py
+python3 -B tools/trace/test_run0_call_wire.py
+python3 -B tools/trace/test_run0_call_capture.py
+python3 -B tools/trace/test_run0_call_session.py
+python3 -B tools/trace/test_run0_call_storage.py
+python3 -B tools/trace/test_run0_call_runtime.py
+python3 -B tools/trace/test_run0_call_verify.py
 cargo test --locked -p idl_codegen --test content_stable
 printf '%s\n' 'FOUNDRY_CI_OPTIMIZATION: PASS scope=tooling'

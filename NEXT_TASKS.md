@@ -96,11 +96,54 @@ The [reset capability packet](docs/plans/run0-c0-inspection-v0.md) now supplies
 bounded RSP, the inspection contract and an actual owned reset observation.
 The [host witness result](docs/plans/run0-host-cpu-witness-result-2026-11-06.md)
 qualifies the owned reader at reset. The offline C0 decoder is independently
-reviewed with complete synthetic replay. Staff the live C0 transport and
-RAM-admitted acquisition in parallel after reviewing their interfaces. Join
-the host witness inside the same stopped interval before guest memory reads.
-Reuse the exact pinned profile. A changed profile requires a fresh matching
-prior hint and capability binding. Qualify C0, then the same-call C1/C2 capture.
+reviewed with complete synthetic replay. The prior CAP1 resolver keeps its
+artifacts separate from current outputs. The retained decoder uses the pure
+paging step planned for acquisition. Shared C0 replay checks the QMP boot
+transitions and handles the pinned RTC notifications.
+Use the [requalified SATA/VAPIC-disabled profile](docs/plans/run0-vapic-off-requalification-2026-11-06.md)
+with its fresh prior hint, independently reproduced admission, CAP1 and host
+reset witness; preserve both older exact profiles and their evidence. The
+bounded wire, paused QMP handshake, typed debugger reset setup and
+[checked entry-stop prefix](docs/plans/run0-c0-entry-prefix-2026-11-06.md) are ready.
+The exact-profile RTC policy is implemented and replayed: `device[1]/rtc` for
+VAPIC-off, `device[2]/rtc` for older profiles. The
+[pure/typed driver](docs/plans/run0-c0-acquisition-driver-2026-11-06.md),
+[receiving host adapter](docs/plans/run0-c0-host-observation-2026-11-07.md) and
+[owned collector/shared dispatch](docs/plans/run0-c0-owned-collector-2026-11-07.md)
+are implemented and independently source-reviewed. All 360 sealed Linux trace
+controls and three historical reset replays pass. The
+[actual stopped-entry inspection](docs/plans/run0-c0-result-2026-11-07.md) is
+independently accepted: 28 guarded physical reads, matching rereads, three table
+frames, eight selected objects and clean owned shutdown. Do not redispatch this
+completed standalone run. The successor parent contract and
+[shared source primitives](docs/plans/run0-call-map-shared-primitives-2026-11-07.md)
+are reviewed and hosted-qualified at PR76 head `dbbb8e0`; do not redispatch that
+completed preparation or its CI blockers. The
+[runner qualification](docs/plans/editor-runner-storage-2026-11-07.md) records
+accepted run 42372873439 and both retained failures. PR76 remains open and ready
+for separate A3 review; this prose closeout adds no fresh code qualification.
+`NEXT_TASKS.md` remains an executable CI input, so this documentation successor
+requires its own complete hosted Foundry run under the unchanged classification.
+The [same-call source closeout](docs/plans/run0-same-call-source-2026-11-08.md)
+records successful hosted qualification at `32a23d` and the incomplete first
+attempt. The independently reviewed local identity fix `57dc43b` and cleanup
+repair `3d30be4` require exact successor qualification. Resolve the choice between
+a fixed 128 MiB development profile and redesign under the existing 32 MiB cap,
+then review a fresh prepared plan and current inputs before a Root-authorized
+retry. This queue authorizes neither a cap change nor another capture.
+Independent decision-artifact update/rollback work is authorized. Default-off
+I1 correctness, fault and mechanism preparation proceeds after the exact
+Rust-reference update and source seam receive independent review. Benefit
+comparison, adoption and activation remain separate; no full I1 readiness is
+established.
+Derive sites from the fresh loaded image and authenticated caller
+bytes; revoke read authority at each resume and obtain a fresh same-stop witness
+and ordinary-RAM proof at each stop. Preserve complete parent command/child
+history, all existing budgets, checks and failed attempts. The
+[source persistence condition](docs/plans/run0-c0-source-persistence-2026-11-06.md)
+remains conditional on the listed actual stop/state/view and closed command
+history. Full capture, retained ranges, exit map, allocator and application
+execution remain separate qualifications.
 The prior address is only a candidate:
 a missed stop or missing new profile-bound hint remains `INCOMPLETE`; present
 mismatched or malformed inputs are `DENY`. No scan, guessed address or automatic
