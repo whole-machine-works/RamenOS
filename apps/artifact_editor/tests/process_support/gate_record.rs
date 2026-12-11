@@ -63,7 +63,7 @@ fn source_manifest(row: &Value, repo: &Path) -> BTreeSet<String> {
         );
         assert_eq!(digest(&path), source["sha256"].as_str().unwrap());
     }
-    assert!(!names.is_empty() && names.len() <= 1024);
+    assert!(!names.is_empty() && names.len() <= 2048);
     names
 }
 fn report() -> &'static Value {

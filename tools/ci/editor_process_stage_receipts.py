@@ -60,7 +60,7 @@ def source_rows(repo):
             continue  # The canonical lane separately fingerprints symlink targets.
         require(path.is_file(), 'missing candidate source: ' + name)
         rows.append({'path': name, 'bytes': path.stat().st_size, 'sha256': sha(path)})
-    require(0 < len(rows) <= 4096, 'bounded complete candidate source inventory')
+    require(0 < len(rows) <= 2048, 'bounded complete candidate source inventory')
     return rows
 
 
